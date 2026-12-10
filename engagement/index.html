@@ -145,6 +145,9 @@ li.lit .mark{stroke:#B4780F;transform:scale(1.12);filter:drop-shadow(0 0 6px #E9
 .js .proposal.draw .glint{animation:glint 2.2s 3.5s ease-in-out infinite}
 .finale{padding-top:60px;padding-bottom:120px}
 @media(prefers-reduced-motion:reduce){.proposal,.band{transition:none}}
+.finale .proposal{margin:-20px -16px 14px;aspect-ratio:4/5}
+.finale .proposal .glint{left:52%;top:38%;width:34px;height:34px;margin:-17px}
+.finale .sprig{display:none} .finale{padding-top:40px}
 </style></head><body>
 <div id="intro">
 <div id="stage" aria-hidden="true"><img class="man" src="mandala.webp" alt=""><div class="flash"></div><div class="hands"><img class="hl" src="hand-l.webp?v=4" alt=""><img class="hr" src="hand-r.webp?v=4" alt=""><img class="hb" src="hands.webp?v=4" alt=""></div></div>
@@ -177,7 +180,7 @@ li.lit .mark{stroke:#B4780F;transform:scale(1.12);filter:drop-shadow(0 0 6px #E9
 </section>
 <section class="finale">
 <svg class="sprig tl" viewBox="0 0 200 200" aria-hidden="true"><path d="M4 196C40 150 62 96 150 40"/><path transform="translate(22 172) rotate(-100)" d="M0 0C13 -13 32 -9 42 0C32 9 13 13 0 0ZM0 0H29"/><path transform="translate(30 162) rotate(-8)" d="M0 0C14 -14 34 -10 46 0C34 10 14 14 0 0ZM0 0H32"/><path transform="translate(46 138) rotate(-108)" d="M0 0C14 -14 34 -10 46 0C34 10 14 14 0 0ZM0 0H32"/><path transform="translate(60 120) rotate(-6)" d="M0 0C15 -15 38 -11 50 0C38 11 15 15 0 0ZM0 0H35"/><path transform="translate(78 98) rotate(-98)" d="M0 0C14 -14 34 -10 46 0C34 10 14 14 0 0ZM0 0H32"/><path transform="translate(96 82) rotate(2)" d="M0 0C14 -14 36 -11 48 0C36 11 14 14 0 0ZM0 0H34"/><path transform="translate(118 64) rotate(-92)" d="M0 0C11 -11 28 -8 38 0C28 8 11 11 0 0ZM0 0H27"/><path transform="translate(130 54) rotate(6)" d="M0 0C11 -11 28 -8 38 0C28 8 11 11 0 0ZM0 0H27"/><path transform="translate(150 40) rotate(-38)" d="M0 0C11 -11 27 -8 36 0C27 8 11 11 0 0ZM0 0H25"/></svg><svg class="sprig br" viewBox="0 0 200 200" aria-hidden="true"><path d="M4 196C40 150 62 96 150 40"/><path transform="translate(22 172) rotate(-100)" d="M0 0C13 -13 32 -9 42 0C32 9 13 13 0 0ZM0 0H29"/><path transform="translate(30 162) rotate(-8)" d="M0 0C14 -14 34 -10 46 0C34 10 14 14 0 0ZM0 0H32"/><path transform="translate(46 138) rotate(-108)" d="M0 0C14 -14 34 -10 46 0C34 10 14 14 0 0ZM0 0H32"/><path transform="translate(60 120) rotate(-6)" d="M0 0C15 -15 38 -11 50 0C38 11 15 15 0 0ZM0 0H35"/><path transform="translate(78 98) rotate(-98)" d="M0 0C14 -14 34 -10 46 0C34 10 14 14 0 0ZM0 0H32"/><path transform="translate(96 82) rotate(2)" d="M0 0C14 -14 36 -11 48 0C36 11 14 14 0 0ZM0 0H34"/><path transform="translate(118 64) rotate(-92)" d="M0 0C11 -11 28 -8 38 0C28 8 11 11 0 0ZM0 0H27"/><path transform="translate(130 54) rotate(6)" d="M0 0C11 -11 28 -8 38 0C28 8 11 11 0 0ZM0 0H27"/><path transform="translate(150 40) rotate(-38)" d="M0 0C11 -11 27 -8 36 0C27 8 11 11 0 0ZM0 0H25"/></svg>
-<div class="proposal" role="img" aria-label="Sketch of a ring being slipped onto a finger"><img src="ringhands.webp" alt=""><img class="band" src="ring.webp" alt=""><span class="glint"></span></div>
+<div class="proposal" role="img" aria-label="Sketch of the proposal"><img src="proposal.webp" alt=""><span class="glint"></span></div>
 <p lang="hi" class="nam">धन्यवाद</p>
 <p class="date"><i>We can’t wait to celebrate with you.</i></p>
 <p class="sign">Shreya <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C5 15 2 11.500 2 7.500A5 5 0 0 1 12 5A5 5 0 0 1 22 7.500C22 11.500 19 15 12 20Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Ashwyn</p>
@@ -225,7 +228,7 @@ addEventListener('scroll',scroll,{passive:true});
 const fin=$('.finale'),nudge=$('#nudge');
 new IntersectionObserver(es=>{if(es[0].isIntersecting){fin.classList.add('in')}},{threshold:.3}).observe(fin);
 const art=$('.proposal');
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){art.classList.add('draw');o.disconnect()}},{threshold:.7}).observe(art);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){art.classList.add('draw');o.disconnect()}},{threshold:.5}).observe(art);
 addEventListener('scroll',()=>{if(scrollY>60)nudge.classList.remove('show')},{passive:true});
 })();
 </script></body></html>
