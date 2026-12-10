@@ -6,6 +6,7 @@
 <meta property="og:title" content="Shreya &amp; Ashwyn are getting engaged">
 <meta property="og:description" content="Saturday, 12 December 2026 · Capitol Residency, Ranchi">
 <meta property="og:image" content="https://ashwynkmr.github.io/engagement/preview.jpg"><meta property="og:url" content="https://ashwynkmr.github.io/engagement/">
+<link rel="preload" as="image" href="door-l.jpg"><link rel="preload" as="image" href="door-r.jpg"><link rel="preload" as="image" href="hands.webp">
 <style>
 @font-face{font-family:S;src:url(serif.woff2)}@font-face{font-family:S;font-style:italic;src:url(italic.woff2)}
 @font-face{font-family:T;src:url(sans.woff2)}@font-face{font-family:D;src:url(deva.woff2)}
@@ -36,27 +37,29 @@ li+li::before{content:"";display:block;width:1px;height:38px;background:#D9A55C;
 .js #intro{display:block} .lock{overflow:hidden}
 #stage{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#8A2A1E,#3A0A0F 70%)}
 #stage>*{position:absolute;left:50%;top:50%;translate:-50% -50%}
-#stage>svg:last-child{width:min(66vw,280px);opacity:0;filter:drop-shadow(0 0 7px #FFB52E) drop-shadow(0 0 18px #E8761A)}
+.hands{width:min(84vw,360px,52vh);aspect-ratio:600/783}
+.hands img{position:absolute;inset:0;width:100%;opacity:0;filter:drop-shadow(0 18px 24px #0009)}
 .man{width:min(170vw,720px);opacity:0}
 .flash{width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,#FFF6D8,#FFC24D88 30%,transparent 65%);opacity:0}
-.door{position:absolute;top:0;bottom:0;width:50%;display:grid;grid-template-rows:repeat(4,1fr);gap:14px;padding:18px 14px;background:linear-gradient(90deg,#4A0F14,#6E1B1E,#4A0F14);transition:transform 1.5s cubic-bezier(.7,0,.25,1)}
-.door i{border:1.5px solid #C9912F;border-radius:80px 80px 6px 6px;box-shadow:inset 0 0 0 5px #4A0F14,inset 0 0 0 6px #C9912F88,inset 0 0 30px #0006;background:radial-gradient(circle,#F2B640 0 5px,transparent 6px),repeating-radial-gradient(circle,transparent 0 13px,#C9912F44 14px 15px)}
-.dl{left:0;transform-origin:left;border-right:2px solid #F2B640} .dr{right:0;transform-origin:right;border-left:2px solid #F2B640}
-#seal{position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-64px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE3A0,#D9981F 60%,#9A6410);color:#4A0F14;display:grid;place-items:center;cursor:pointer;animation:beat 1.8s ease-in-out infinite;transition:opacity .4s,transform .4s}
+.door{position:absolute;top:0;bottom:0;width:50%;background:#4A1D0E no-repeat top/cover;transition:transform 1.8s cubic-bezier(.7,0,.25,1),filter 1.8s;box-shadow:0 0 30px #000a}
+.dl{left:0;transform-origin:left;background-image:url(door-l.jpg);background-position:top right}
+.dr{right:0;transform-origin:right;background-image:url(door-r.jpg);background-position:top left}
+.open .door{filter:brightness(.45)}
+#seal{position:absolute;left:50%;top:70%;width:128px;height:128px;margin:-64px;border:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE3A0,#D9981F 60%,#9A6410);color:#4A0F14;display:grid;place-items:center;cursor:pointer;animation:beat 1.8s ease-in-out infinite;transition:opacity .4s,transform .4s}
 #seal>*{grid-area:1/1} #seal .ring{width:118px;opacity:.55;animation:spin 18s linear infinite} #seal b{font:500 30px S,serif;background:#F4C75C;border-radius:50%;width:66px;height:66px;display:grid;place-items:center}
-.tap{position:absolute;left:0;right:0;top:calc(50% + 88px);font:12px T,sans-serif;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+.tap{position:absolute;left:0;right:0;top:calc(70% + 84px);font:12px T,sans-serif;letter-spacing:.3em;text-transform:uppercase;text-shadow:0 1px 6px #000}
 .open .dl{transform:rotateY(-108deg)} .open .dr{transform:rotateY(108deg)}
 .open #seal{opacity:0;transform:scale(1.8);pointer-events:none;animation:none} .open .tap{display:none}
-.open #stage>svg:last-child{animation:show .3s .7s both,grand 4s .7s ease-in-out both}
-.open #stage .l{animation:join 2s .7s cubic-bezier(.3,.7,.2,1) both}
-.open #stage path{animation:draw 2s .7s ease both}
-.open .halo{animation:halo 1.4s 2.4s ease forwards}
+.open .hands{animation:grand 4s .7s ease-in-out both}
+.open .hl{animation:inl 2s .7s cubic-bezier(.3,.7,.2,1) both,hide .3s 2.9s forwards}
+.open .hr{animation:inr 2s .7s cubic-bezier(.3,.7,.2,1) both,hide .3s 2.9s forwards}
+.open .hb{animation:show .35s 2.65s forwards}
+@keyframes inl{from{opacity:0;transform:translateX(-45%)}35%{opacity:1}to{opacity:1;transform:none}}
+@keyframes inr{from{opacity:0;transform:translateX(45%)}35%{opacity:1}to{opacity:1;transform:none}}
+@keyframes hide{to{visibility:hidden}}
 .open .flash{animation:flash 1.4s 2.65s ease-out both}
 .open .man{animation:bloom 3s 2.7s cubic-bezier(.2,.7,.2,1) both}
 #intro.gone{animation:gone 1s forwards}
-#stage path{stroke-dasharray:1;stroke-dashoffset:1} .halo{opacity:0;transform-origin:100px 125px}
-@keyframes join{from{transform:translateX(-55px)}}
-@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes show{from{opacity:0}to{opacity:1}}
 @keyframes halo{from{opacity:0;transform:scale(.6)}to{opacity:.8;transform:scale(1.1)}}
 @keyframes grand{0%{transform:scale(.8)}50%{transform:scale(1)}62%{transform:scale(1.13)}78%{transform:translateY(12px) scale(1.03)}100%{transform:scale(1.06)}}
@@ -92,18 +95,8 @@ li h3{transition:color .6s} li.lit h3{color:#B4500A}
 @media(prefers-reduced-motion:reduce){.hero>*,.arch.r,.arch img{transition:none!important}h1 span,.flame{animation:none!important}#fx{display:none}}
 </style></head><body>
 <div id="intro">
-<div id="stage" aria-hidden="true"><svg class="man" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".7"><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(0 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(15 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(30 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(45 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(60 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(75 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(90 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(105 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(120 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(135 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(150 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(165 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(180 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(195 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(210 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(225 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(240 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(255 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(270 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(285 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(300 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(315 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(330 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(345 100 100)"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="97"/></svg><div class="flash"></div><svg viewBox="0 0 200 270" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<circle class="halo" cx="100" cy="125" r="96" stroke-width=".7" stroke-dasharray="1 7"/>
-<g class="l"><path pathLength="1" d="M99 22C93 22 90 29 89 38L85 70C83 80 80 86 78 100L72 134C69 150 62 160 59 174C56 188 52 196 44 208L34 222"/>
-<path pathLength="1" d="M99 108C95 118 93 132 88 146C84 158 80 166 81 175C83 185 93 183 96 173C98 166 99 160 99 152"/>
-<path pathLength="1" d="M93 40L89 92M97 26L95 98"/>
-<path pathLength="1" d="M99 196C92 206 86 222 70 246"/>
-<path pathLength="1" d="M42 212C52 218 66 230 76 238M37 219C47 225 61 237 71 245"/></g><g transform="matrix(-1 0 0 1 200 0)"><g class="l"><path pathLength="1" d="M99 22C93 22 90 29 89 38L85 70C83 80 80 86 78 100L72 134C69 150 62 160 59 174C56 188 52 196 44 208L34 222"/>
-<path pathLength="1" d="M99 108C95 118 93 132 88 146C84 158 80 166 81 175C83 185 93 183 96 173C98 166 99 160 99 152"/>
-<path pathLength="1" d="M93 40L89 92M97 26L95 98"/>
-<path pathLength="1" d="M99 196C92 206 86 222 70 246"/>
-<path pathLength="1" d="M42 212C52 218 66 230 76 238M37 219C47 225 61 237 71 245"/></g></g></svg></div>
-<div class="door dl"><i></i><i></i><i></i><i></i></div><div class="door dr"><i></i><i></i><i></i><i></i></div>
+<div id="stage" aria-hidden="true"><svg class="man" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".7"><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(0 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(15 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(30 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(45 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(60 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(75 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(90 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(105 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(120 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(135 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(150 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(165 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(180 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(195 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(210 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(225 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(240 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(255 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(270 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(285 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(300 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(315 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(330 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(345 100 100)"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="97"/></svg><div class="flash"></div><div class="hands"><img class="hl" src="hand-l.webp" alt=""><img class="hr" src="hand-r.webp" alt=""><img class="hb" src="hands.webp" alt=""></div></div>
+<div class="door dl"></div><div class="door dr"></div>
 <button id="seal" type="button" aria-label="Open the invitation"><svg class="ring" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".7"><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(0 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(15 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(30 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(45 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(60 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(75 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(90 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(105 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(120 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(135 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(150 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(165 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(180 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(195 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(210 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(225 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(240 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(255 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(270 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(285 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(300 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(315 100 100)"/><ellipse cx="100" cy="40" rx="11" ry="30" transform="rotate(330 100 100)"/><circle cx="100" cy="5" r="2.5" transform="rotate(345 100 100)"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="84" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="97"/></svg><b>S&amp;A</b></button>
 <p class="tap">Tap to open</p></div>
 <canvas id="fx" aria-hidden="true"></canvas>
